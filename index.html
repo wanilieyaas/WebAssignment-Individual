@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<title>Daughter Bakes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:#0b0b0b;color:#eee;}
+nav{position:fixed;top:0;width:100%;padding:20px 50px;display:flex;justify-content:space-between;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:100;}
+nav a{color:#eee;text-decoration:none;margin-left:25px;font-size:12px;letter-spacing:2px;}
+nav b{font-size:16px;letter-spacing:2px;}
+.hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;}
+.hero h1{font-family:'Playfair Display',serif;font-size:70px;letter-spacing:4px;}
+.hero p{margin-top:18px;font-size:12px;letter-spacing:5px;color:#c89b7b;}
+.section{padding:120px 40px;}
+.best-seller{background:#0b0b0b;text-align:center;}
+.best-seller h2{font-size:12px;letter-spacing:6px;font-weight:400;margin-bottom:70px;color:#ccc;}
+.slider{position:relative;max-width:1200px;margin:auto;overflow:hidden;}
+.slider-track{display:flex;gap:30px;transition:.6s ease;}
+.slider-track img{width:260px;height:340px;object-fit:cover;border-radius:22px;background:#fff;}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.6);border:1px solid #fff;width:50px;height:50px;border-radius:50%;color:#fff;font-size:26px;cursor:pointer;}
+.arrow.left{left:40px;} .arrow.right{right:40px;}
+.visit{background:#111;padding:120px 60px;}
+.visit h3{text-align:center;font-size:12px;letter-spacing:6px;margin-bottom:60px;}
+.visit-box,.operation-box{display:flex;justify-content:space-between;max-width:1200px;margin:auto;border-top:1px solid #222;border-bottom:1px solid #222;padding:50px 0;}
+.visit-box div,.operation-box div{width:30%;}
+.visit-box span,.operation-box span{font-size:11px;letter-spacing:3px;color:#888;}
+.visit-box p,.operation-box p{margin-top:8px;font-size:14px;}
+footer{text-align:center;padding:40px;font-size:12px;color:#777;}
+@media(max-width:900px){
+.slider-track img{width:220px;height:300px;}
+.visit-box,.operation-box{flex-direction:column;gap:40px;}
+.visit-box div,.operation-box div{width:100%;}
+.arrow.left{left:10px;}
+.arrow.right{right:10px;}
+.hero h1{font-size:48px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<b>Daughter Bakes</b>
+<div>
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="story.html">Story</a>
+<a href="details.html">Details</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div>
+<h1>Daughter<br>Bakes</h1>
+<p>By Chef Nadzukie</p>
+</div>
+</section>
+
+<!-- BEST SELLER -->
+<section class="section best-seller" id="menu">
+<h2>OUR BEST SELLER</h2>
+<div class="slider">
+<button class="arrow left" onclick="slide(-1)">‹</button>
+<div class="slider-track" id="track">
+<img src="best1.jpg">
+<img src="best2.jpg">
+<img src="best3.jpg">
+<img src="best4.jpg">
+<img src="best5.jpg">
+</div>
+<button class="arrow right" onclick="slide(1)">›</button>
+</div>
+</section>
+
+<!-- PROMOTION -->
+<section class="section best-seller" id="promotion">
+<h2>OUR PROMOTION EDITION</h2>
+<div class="slider">
+  <button class="arrow left" onclick="slidePromotion(-1)">‹</button>
+  <div class="slider-track" id="trackPromotion">
+    <img src="promo1.jpg" alt="Promo 1">
+    <img src="promo2.jpg" alt="Promo 2">
+    <img src="promo3.jpg" alt="Promo 3">
+    <img src="promo4.jpg" alt="Promo 4">
+    <img src="promo5.jpg" alt="Promo 5">
+  </div>
+  <button class="arrow right" onclick="slidePromotion(1)">›</button>
+</div>
+</section>
+
+<!-- VISIT US -->
+<section class="visit" id="contact">
+<h3>VISIT US</h3>
+<div class="visit-box">
+<div>
+<span>ADDRESS</span>
+<p>Jalan Dato Perdana, Bandar Kota Bharu, 15000 Kota Bharu, Kelantan</p>
+</div>
+<div>
+<span>CONTACT</span>
+<p>019-995 2421</p>
+</div>
+<div>
+<span>SOCIAL MEDIA</span>
+<p>Instagram: thedaughterbake</p>
+</div>
+</div>
+
+<br><br>
+
+<div class="operation-box">
+<div>
+<span>MONDAY – FRIDAY</span>
+<p>10:00 AM – 8:00 PM</p>
+</div>
+<div>
+<span>SATURDAY – SUNDAY</span>
+<p>11:00 AM – 9:00 PM</p>
+</div>
+<div>
+<span>CLOSED</span>
+<p>Public Holidays</p>
+</div>
+</div>
+</section>
+
+<footer>© 2025 Daughter Bakes</footer>
+
+<script>
+let position = 0;
+function slide(dir){
+position += dir * -290;
+document.getElementById('track').style.transform = `translateX(${position}px)`;
+}
+let positionPromotion = 0;
+function slidePromotion(dir){
+positionPromotion += dir * -290;
+document.getElementById('trackPromotion').style.transform = `translateX(${positionPromotion}px)`;
+}
+</script>
+
+</body>
+</html>
